@@ -11,7 +11,7 @@ import { useForm } from "react-hook-form";
 
 let renderCount = 0;
 
-export const ImageWithoutAlternative = () => (
+export const ImageWithoutAlternativeText = () => (
   // oxlint-disable-next-line jsx-a11y/alt-text
   <img src="" />
 );
@@ -50,7 +50,7 @@ export const IncompatibleLibrary = () => {
   return <div>{watch("name")}</div>;
 };
 
-export const ElementFragment = () => (
+export const LonghandFragment = () => (
   // oxlint-disable-next-line react/jsx-fragments
   <Fragment>
     <div />

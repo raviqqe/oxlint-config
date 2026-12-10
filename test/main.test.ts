@@ -18,7 +18,7 @@ describe(Number.name, () => {
     expect(value).toBe(0);
   });
 
-  it("asserts throws without messages", () => {
+  it("expects a throw without a message", () => {
     expect(() => {
       throw new Error("error");
     }).toThrow();

@@ -1,4 +1,4 @@
 // oxlint-disable-next-line import/no-cycle
-import { negated } from "./main.js";
+import { negatedCondition } from "./main.js";
 
-export const cycle = negated;
+export const cycle = negatedCondition;

@@ -11,7 +11,6 @@ declare const array: number[];
 declare const condition: boolean;
 declare const optional: number | undefined;
 declare const record: Record<string, number>;
-declare function next(): number;
 
 // oxlint-disable-next-line curly
 if (condition) ok(condition);
@@ -39,7 +38,7 @@ export default cycle;
 
 let assigned = 0;
 
-export const assignmentInCondition = (assigned = next()) ? assigned : 0;
+export const assignmentInCondition = (assigned = array.length) ? assigned : 0;
 
 // oxlint-disable-next-line no-console
 console.log(join());
