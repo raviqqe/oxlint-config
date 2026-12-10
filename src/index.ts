@@ -12,6 +12,12 @@ const config = {
       },
     },
     {
+      files: ["**/*.d.ts"],
+      rules: {
+        "typescript/triple-slash-reference": "off",
+      },
+    },
+    {
       files: ["**/*.test.ts", "**/*.test.tsx"],
       rules: {
         "typescript/no-non-null-assertion": "off",
@@ -34,9 +40,14 @@ const config = {
     "default-param-last": "error",
     eqeqeq: ["error", "always", { null: "ignore" }],
     "guard-for-in": "error",
+    "import/default": "off",
+    "import/namespace": "off",
     "import/no-cycle": "error",
     "import/no-default-export": "error",
+    "jest/expect-expect": "off",
+    "jest/require-to-throw-message": "off",
     "jest/valid-title": ["error", { ignoreTypeOfDescribeName: true }],
+    "no-cond-assign": "off",
     "no-console": "error",
     "no-lonely-if": "error",
     "no-negated-condition": "error",
@@ -52,6 +63,7 @@ const config = {
       },
     ],
     "no-throw-literal": "error",
+    "no-unassigned-vars": "off",
     "no-unused-vars": [
       "error",
       {
@@ -67,9 +79,21 @@ const config = {
     "operator-assignment": "error",
     "prefer-arrow-callback": ["error", { allowNamedFunctions: true }],
     "prefer-const": ["error", { destructuring: "all" }],
+    "react/error-boundaries": "off",
     "react/exhaustive-deps": "off",
+    "react/globals": "off",
+    "react/immutability": "off",
+    "react/incompatible-library": "off",
     "react/jsx-fragments": "error",
+    "react/preserve-manual-memoization": "off",
+    "react/purity": "off",
+    "react/refs": "off",
     "react/self-closing-comp": "error",
+    "react/set-state-in-effect": "off",
+    "react/set-state-in-render": "off",
+    "react/static-components": "off",
+    "react/use-memo": "off",
+    "react/void-use-memo": "off",
     "sort-keys": ["error", "asc", { caseSensitive: false, natural: true }],
     "typescript/array-type": "error",
     "typescript/explicit-member-accessibility": [
