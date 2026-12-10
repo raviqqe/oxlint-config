@@ -4,34 +4,48 @@ import { ok } from "node:assert";
 import { join } from "path";
 // oxlint-disable-next-line import/no-cycle
 import { cycle } from "./import-cycle.js";
+import missingDefault from "./named-exports.js";
+import * as namedExports from "./named-exports.js";
 
 declare const array: number[];
 declare const condition: boolean;
 declare const optional: number | undefined;
 declare const record: Record<string, number>;
+declare function next(): number;
 
 // oxlint-disable-next-line curly
 if (condition) ok(condition);
 
 // oxlint-disable-next-line default-param-last
-export const defaultParameter = (first = 0, second: number): number =>
+export const defaultParameterFirst = (first = 0, second: number): number =>
   first + second;
 
 // oxlint-disable-next-line eqeqeq
 export const looselyEqual = optional == 0;
 
-export const nullish = optional == null;
+export const looselyEqualNull = optional == null;
 
 // oxlint-disable-next-line guard-for-in
 for (const key in record) {
   ok(key);
 }
 
+export { missingDefault };
+
+export const missingNamespaceMember = namedExports.missing;
+
 // oxlint-disable-next-line import/no-default-export
 export default cycle;
 
+let assigned = 0;
+
+export const assignmentInCondition = (assigned = next()) ? assigned : 0;
+
 // oxlint-disable-next-line no-console
 console.log(join());
+
+// oxlint-disable-next-line no-debugger
+debugger;
 
 if (condition) {
   ok(condition);
@@ -43,15 +57,19 @@ if (condition) {
 }
 
 // oxlint-disable-next-line no-negated-condition
-export const negated = !condition ? 0 : 1;
+export const negatedCondition = !condition ? 0 : 1;
 
 export const throwLiteral = (): never => {
   // oxlint-disable-next-line no-throw-literal
   throw "error";
 };
 
+let neverAssigned: number | undefined;
+
+export const unassignedVariable = neverAssigned;
+
 // oxlint-disable-next-line no-unused-vars
-const unused = 0;
+const unusedVariable = 0;
 
 export const ignoredParameter = (_: number): number => 0;
 
@@ -63,73 +81,75 @@ export const ignoredError = (): void => {
   }
 };
 
-const _ignored = 0;
+const _ignoredVariable = 0;
 
-const { a: sibling, ...rest } = record;
+const { a: ignoredSibling, ...rest } = record;
 
 export { rest };
 
 // oxlint-disable-next-line no-var
-export var variable = 0;
+export var functionScoped = 0;
 
 // oxlint-disable-next-line object-shorthand
-export const longhand = { condition: condition };
+export const longhandProperty = { condition: condition };
 
 // oxlint-disable-next-line one-var
-export const first = 0,
-  second = 1;
+export const firstDeclarator = 0,
+  secondDeclarator = 1;
 
-let sum = 0;
+let longhandAssignment = 0;
 // oxlint-disable-next-line operator-assignment
-sum = sum + 1;
+longhandAssignment = longhandAssignment + 1;
 
-export const callbacks = [
-  // oxlint-disable-next-line prefer-arrow-callback
-  array.map(function (element) {
-    return element;
-  }),
-  array.map(function named(element) {
-    return element;
-  }),
-];
+// oxlint-disable-next-line oxc/erasing-op
+export const erasingMultiplication = longhandAssignment * 0;
+
+// oxlint-disable-next-line prefer-arrow-callback
+export const anonymousCallback = array.map(function (element) {
+  return element;
+});
+
+export const namedCallback = array.map(function named(element) {
+  return element;
+});
 
 // oxlint-disable-next-line prefer-const
-let constant = 0;
+let neverReassigned = 0;
 
-let { a: destructured, b: reassigned } = record;
-reassigned = sum;
+let { a: constantProperty, b: reassignedProperty } = record;
+reassignedProperty = longhandAssignment;
 
-export { constant, destructured, reassigned };
+export { constantProperty, neverReassigned, reassignedProperty };
 
 // oxlint-disable-next-line sort-keys
-export const unsorted = { b: 0, a: 1 };
+export const unsortedKeys = { b: 0, a: 1 };
 
-export const sorted = { a: 0, B: 1, c2: 2, c10: 3 };
+export const naturallySortedKeys = { a: 0, B: 1, c2: 2, c10: 3 };
 
 // oxlint-disable-next-line typescript/array-type
 export const genericArray: Array<number> = [];
 
-export class Class {
+export class PublicMembers {
   // oxlint-disable-next-line typescript/explicit-member-accessibility
-  public field = 0;
+  public publicField = 0;
 
   // oxlint-disable-next-line typescript/explicit-member-accessibility
-  constructor(public readonly parameter: number) {}
+  constructor(public readonly publicParameter: number) {}
 }
 
 // oxlint-disable-next-line typescript/no-explicit-any
 export const explicitAny = (): any => 0;
 
 // oxlint-disable-next-line typescript/no-inferrable-types
-export const inferrable: number = 0;
+export const inferrableType: number = 0;
 
 // oxlint-disable-next-line typescript/no-non-null-assertion
-export const nonNull = optional!;
+export const nonNullAssertion = optional!;
 
 // oxlint-disable-next-line typescript/prefer-as-const
-export const literal = "literal" as "literal";
+export const literalAssertion = "literal" as "literal";
 
-export enum Enum {
+export enum UninitializedEnum {
   // oxlint-disable-next-line typescript/prefer-enum-initializers
   Member,
 }
@@ -140,7 +160,7 @@ for (let index = 0; index < array.length; index++) {
 }
 
 // oxlint-disable-next-line unicorn/error-message
-export const error = new Error();
+export const errorWithoutMessage = new Error();
 
 if (condition) {
   // oxlint-disable-next-line unicorn/no-lonely-if
@@ -150,7 +170,7 @@ if (condition) {
 }
 
 // oxlint-disable-next-line unicorn/prefer-at
-export const last = array[array.length - 1];
+export const lastByLength = array[array.length - 1];
 
 // oxlint-disable-next-line unicorn/prefer-number-properties
-export const infinity = Infinity;
+export const globalInfinity = Infinity;

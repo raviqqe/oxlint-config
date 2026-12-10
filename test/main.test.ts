@@ -6,13 +6,7 @@ declare const optional: number | undefined;
 export const value = 0;
 
 describe(Number.name, () => {
-  it("allows non-null assertions", () => {
-    expect(optional!).toBe(value);
-  });
-
-  it("allows errors without messages", () => {
-    expect(new Error()).toBeInstanceOf(Error);
-  });
+  it("passes without assertions", () => {});
 
   // oxlint-disable-next-line jest/no-disabled-tests
   it.skip("is skipped", () => {
@@ -24,8 +18,22 @@ describe(Number.name, () => {
     expect(value).toBe(0);
   });
 
+  it("asserts throws without messages", () => {
+    expect(() => {
+      throw new Error("error");
+    }).toThrow();
+  });
+
   // oxlint-disable-next-line jest/valid-title
   it(" has a leading space", () => {
     expect(value).toBe(0);
+  });
+
+  it("allows non-null assertions", () => {
+    expect(optional!).toBe(value);
+  });
+
+  it("allows errors without messages", () => {
+    expect(new Error()).toBeInstanceOf(Error);
   });
 });
