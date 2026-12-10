@@ -4,6 +4,10 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/dependabot.yaml': []
+    '.github/workflows/lint.yaml':
+        - 'actions/checkout@v7.0.1'
+        - 'raviqqe/markdown-link-check@v1.0.5'
+        - 'streetsidesoftware/cspell-action@v9.3.0'
     '.github/workflows/release.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v6.3.0'
@@ -13,8 +17,6 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v6.3.0'
         - 'pnpm/action-setup@v5.0.0'
-        - 'raviqqe/markdown-link-check@v1.0.5'
-        - 'streetsidesoftware/cspell-action@v9.3.0'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
