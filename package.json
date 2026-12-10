@@ -14,7 +14,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "lint": "oxlint && oxfmt --check",
+    "lint": "node --run build && oxlint && oxfmt --check",
     "test": "node --run build && oxlint --deny-warnings --report-unused-disable-directives-severity error"
   },
   "devDependencies": {
