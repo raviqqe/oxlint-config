@@ -1,0 +1,14 @@
+{
+  "extends": ["./node_modules/@raviqqe/biome-config/biome.json"],
+  "overrides": [
+    {
+      "includes": ["test/**"],
+      "linter": {
+        "enabled": false
+      },
+      "assist": {
+        "enabled": false
+      }
+    }
+  ]
+}
