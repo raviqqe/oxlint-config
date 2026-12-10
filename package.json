@@ -4,23 +4,22 @@
   "description": "Oxlint configuration",
   "license": "MIT",
   "repository": "https://github.com/raviqqe/oxlint-config",
-  "type": "module",
-  "main": "dist/index.js",
   "files": [
     "dist"
   ],
+  "type": "module",
+  "main": "dist/index.js",
   "publishConfig": {
     "provenance": true
   },
   "scripts": {
     "build": "tsc",
-    "lint": "biome ci",
+    "lint": "oxlint && oxfmt --check",
     "test": "node --run build && oxlint --deny-warnings --report-unused-disable-directives-severity error"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
-    "@raviqqe/biome-config": "^2.0.29",
     "@raviqqe/tsconfig": "^3.0.5",
+    "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "typescript": "^7.0.2"
   },

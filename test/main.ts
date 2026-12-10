@@ -16,8 +16,7 @@ declare const record: Record<string, number>;
 if (condition) ok(condition);
 
 // oxlint-disable-next-line default-param-last
-export const defaultParameterFirst = (first = 0, second: number): number =>
-  first + second;
+export const defaultParameterFirst = (first = 0, second: number): number => first + second;
 
 // oxlint-disable-next-line eqeqeq
 export const looselyEqual = optional == 0;

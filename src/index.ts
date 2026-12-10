@@ -96,20 +96,14 @@ const config = {
     "react/void-use-memo": "off",
     "sort-keys": ["error", "asc", { caseSensitive: false, natural: true }],
     "typescript/array-type": "error",
-    "typescript/explicit-member-accessibility": [
-      "error",
-      { accessibility: "no-public" },
-    ],
+    "typescript/explicit-member-accessibility": ["error", { accessibility: "no-public" }],
     "typescript/no-explicit-any": "error",
     "typescript/no-inferrable-types": "error",
     "typescript/no-non-null-assertion": "error",
     "typescript/prefer-enum-initializers": "error",
     "typescript/prefer-for-of": "error",
     "unicorn/error-message": "error",
-    "unicorn/filename-case": [
-      "error",
-      { cases: { kebabCase: true, pascalCase: true } },
-    ],
+    "unicorn/filename-case": ["error", { cases: { kebabCase: true, pascalCase: true } }],
     "unicorn/no-lonely-if": "error",
     "unicorn/prefer-at": "error",
     "unicorn/prefer-node-protocol": "error",
@@ -117,5 +111,4 @@ const config = {
   },
 } satisfies OxlintConfig;
 
-// biome-ignore lint/style/noDefaultExport: External API
 export default config; // oxlint-disable-line import/no-default-export

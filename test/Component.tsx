@@ -1,12 +1,5 @@
 import { ok } from "node:assert/strict";
-import {
-  Fragment,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 let renderCount = 0;
@@ -101,11 +94,9 @@ export const NestedComponent = () => {
   return <Inner />;
 };
 
-export const NonLiteralMemoDependencies = ({
-  dependencies,
-}: {
-  dependencies: unknown[];
-}) => <div>{useMemo(() => 0, dependencies)}</div>;
+export const NonLiteralMemoDependencies = ({ dependencies }: { dependencies: unknown[] }) => (
+  <div>{useMemo(() => 0, dependencies)}</div>
+);
 
 export const VoidMemo = ({ value }: { value: number }) => {
   useMemo(() => {
