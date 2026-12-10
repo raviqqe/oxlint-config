@@ -25,16 +25,7 @@ const config = {
       },
     },
   ],
-  plugins: [
-    "import",
-    // Jest rules also cover Vitest tests.
-    "jest",
-    "jsx-a11y",
-    "oxc",
-    "react",
-    "typescript",
-    "unicorn",
-  ],
+  plugins: ["import", "jsx-a11y", "oxc", "react", "typescript", "unicorn", "vitest"],
   rules: {
     curly: "error",
     "default-param-last": "error",
@@ -44,9 +35,6 @@ const config = {
     "import/namespace": "off",
     "import/no-cycle": "error",
     "import/no-default-export": "error",
-    "jest/expect-expect": "off",
-    "jest/require-to-throw-message": "off",
-    "jest/valid-title": ["error", { ignoreTypeOfDescribeName: true }],
     "no-cond-assign": "off",
     "no-console": "error",
     "no-lonely-if": "error",
@@ -108,6 +96,10 @@ const config = {
     "unicorn/prefer-at": "error",
     "unicorn/prefer-node-protocol": "error",
     "unicorn/prefer-number-properties": ["error", { checkInfinity: true }],
+    "vitest/expect-expect": "off",
+    "vitest/require-mock-type-parameters": "off",
+    "vitest/require-to-throw-message": "off",
+    "vitest/valid-title": ["error", { ignoreTypeOfDescribeName: true }],
   },
 } satisfies OxlintConfig;
 
