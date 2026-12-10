@@ -14,8 +14,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: $/.github/actions/setup
-      - run: pnpm i
-      - run: pnpm build
       - uses: raviqqe/pnpm-publish@v1.1.1
         with:
           release: ${{ github.ref == 'refs/heads/main' }}
