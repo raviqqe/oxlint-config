@@ -24,9 +24,8 @@ describe(Number.name, () => {
   });
 
   it("expects a throw without a message", () => {
-    expect(() => {
-      throw new Error("error");
-    }).toThrow();
+    // oxlint-disable-next-line vitest/require-to-throw-message
+    expect(() => JSON.parse("")).toThrow();
   });
 
   // oxlint-disable-next-line vitest/valid-title
