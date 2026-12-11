@@ -29,7 +29,7 @@ const config = {
   rules: {
     curly: "error",
     "default-param-last": "error",
-    eqeqeq: ["error", "always", { null: "ignore" }],
+    eqeqeq: "error",
     "guard-for-in": "error",
     "import/default": "off",
     "import/namespace": "off",
