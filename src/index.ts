@@ -98,7 +98,6 @@ const config = {
     "unicorn/prefer-number-properties": ["error", { checkInfinity: true }],
     "vitest/expect-expect": "off",
     "vitest/require-mock-type-parameters": "off",
-    "vitest/require-to-throw-message": "off",
     "vitest/valid-title": ["error", { ignoreTypeOfDescribeName: true }],
   },
 } satisfies OxlintConfig;
