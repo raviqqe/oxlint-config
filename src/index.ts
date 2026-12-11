@@ -32,7 +32,6 @@ const config = {
     eqeqeq: "error",
     "guard-for-in": "error",
     "import/default": "off",
-    "import/namespace": "off",
     "import/no-cycle": "error",
     "import/no-default-export": "error",
     "no-cond-assign": "off",
