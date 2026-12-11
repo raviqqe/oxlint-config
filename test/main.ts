@@ -31,6 +31,7 @@ for (const key in record) {
 
 export { missingDefault };
 
+// oxlint-disable-next-line import/namespace
 export const missingNamespaceMember = namedExports.missing;
 
 // oxlint-disable-next-line import/no-default-export
