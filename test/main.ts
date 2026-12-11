@@ -21,6 +21,7 @@ export const defaultParameterFirst = (first = 0, second: number): number => firs
 // oxlint-disable-next-line eqeqeq
 export const looselyEqual = optional == 0;
 
+// oxlint-disable-next-line eqeqeq
 export const looselyEqualNull = optional == null;
 
 // oxlint-disable-next-line guard-for-in
