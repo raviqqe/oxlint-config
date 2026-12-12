@@ -4,14 +4,14 @@ import { useForm } from "react-hook-form";
 
 let renderCount = 0;
 
-export const AmbiguousLinkText = () => (
-  // oxlint-disable-next-line jsx-a11y/anchor-ambiguous-text
-  <a href="https://example.com">click here</a>
-);
-
 export const ImageWithoutAlternativeText = () => (
   // oxlint-disable-next-line jsx-a11y/alt-text
   <img src="" />
+);
+
+export const AmbiguousLinkText = () => (
+  // oxlint-disable-next-line jsx-a11y/anchor-ambiguous-text
+  <a href="https://example.com">click here</a>
 );
 
 export const ElementInTry = () => {
@@ -64,6 +64,12 @@ export const CommentText = () => (
 export const BlankTarget = () => (
   // oxlint-disable-next-line react/jsx-no-target-blank
   <a href="https://example.com" target="_blank">
+    Example
+  </a>
+);
+
+export const BlankTargetWithReferrer = () => (
+  <a href="https://example.com" rel="noopener" target="_blank">
     Example
   </a>
 );

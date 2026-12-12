@@ -11,6 +11,7 @@ import { join } from "path";
 import { cycle } from "./import-cycle.js";
 import missingDefault from "./named-exports.js";
 import * as namedExports from "./named-exports.js";
+import "./named-exports.js?raw";
 
 declare const array: number[];
 declare const condition: boolean;
@@ -20,9 +21,7 @@ declare const record: Record<string, number>;
 // oxlint-disable-next-line array-callback-return
 array.forEach((element) => element);
 
-array.forEach((element) => {
-  ok(element);
-});
+array.forEach((element) => void ok(element));
 
 // oxlint-disable-next-line curly
 if (condition) ok(condition);
@@ -149,19 +148,10 @@ if (condition) {
 export const negatedCondition = !condition ? 0 : 1;
 
 // oxlint-disable-next-line no-proto
-export const prototypeProperty = record.__proto__;
+export const prototypeAccessor = record.__proto__;
 
 // oxlint-disable-next-line no-prototype-builtins
 export const prototypeBuiltin = record.hasOwnProperty("key");
-
-export const redeclaration = (): void => {
-  // oxlint-disable-next-line no-redeclare
-  function redeclared(): void {}
-
-  function redeclared(): void {}
-
-  redeclared();
-};
 
 // oxlint-disable-next-line no-regex-spaces
 export const consecutiveRegexSpaces = /a  b/;
@@ -174,10 +164,6 @@ export const selfComparison = array.length === array.length;
 
 // oxlint-disable-next-line no-sequences
 export const parenthesizedSequence = (ok(condition), 0);
-
-for (let left = 0, right = array.length - 1; left < right; left++, right--) {
-  ok(array[left] === array[right]);
-}
 
 // oxlint-disable-next-line no-template-curly-in-string
 export const placeholderInString = "${condition}";
@@ -238,6 +224,10 @@ export const getLaterVariable = (): number => laterVariable;
 
 const laterVariable = 0;
 
+export { exportedBeforeDefinition };
+
+const exportedBeforeDefinition = 0;
+
 // oxlint-disable-next-line no-useless-computed-key
 export const computedKey = { ["key"]: 0 };
 
@@ -268,6 +258,14 @@ export const erasingMultiplication = longhandAssignment * 0;
 
 // oxlint-disable-next-line oxc/misrefactored-assign-op
 longhandAssignment += longhandAssignment + 1;
+
+// oxlint-disable-next-line oxc/no-accumulating-spread
+export const accumulatingSpread = array.reduce((elements, element) => [...elements, element], []);
+
+// oxlint-disable-next-line oxc/no-const-enum
+export const enum ConstantEnum {
+  Member = 0,
+}
 
 // oxlint-disable-next-line prefer-arrow-callback
 export const anonymousCallback = array.map(function (element) {
@@ -314,16 +312,16 @@ export const naturallySortedKeys = { a: 0, B: 1, c2: 2, c10: 3 };
 export interface NonAdjacentOverloads {
   // oxlint-disable-next-line typescript/adjacent-overload-signatures
   method(value: number): void;
-  property: number;
+  otherMethod(): void;
   method(value: string): void;
 }
 
 // oxlint-disable-next-line typescript/array-type
 export const genericArray: Array<number> = [];
 
-export type TypeOnlyImport = OxlintConfig;
+export type { OxlintConfig };
 
-export declare const importTypeAnnotation: import("oxlint").OxlintConfig;
+export type ImportTypeAnnotation = import("oxlint").OxlintConfig;
 
 export class PublicMembers {
   // oxlint-disable-next-line typescript/explicit-member-accessibility
@@ -336,6 +334,8 @@ export class PublicMembers {
 // oxlint-disable-next-line typescript/no-empty-object-type
 export type EmptyObject = {};
 
+export interface SingleExtension extends Error {}
+
 // oxlint-disable-next-line typescript/no-explicit-any
 export const explicitAny = (): any => 0;
 
@@ -344,6 +344,8 @@ export const inferrableType: number = 0;
 
 // oxlint-disable-next-line typescript/no-invalid-void-type
 export type VoidUnion = number | void;
+
+export type VoidThis = (this: void) => number;
 
 // oxlint-disable-next-line typescript/no-non-null-assertion
 export const nonNullAssertion = optional!;
@@ -377,6 +379,11 @@ export enum NonLiteralEnum {
   Member = array.length,
 }
 
+export enum BitwiseEnum {
+  Read = 1,
+  Write = 1 << 1,
+}
+
 // oxlint-disable-next-line typescript/prefer-ts-expect-error
 // @ts-ignore
 export const ignoredTypeError: number = "";
@@ -384,14 +391,11 @@ export const ignoredTypeError: number = "";
 // oxlint-disable-next-line unicorn/error-message
 export const errorWithoutMessage = new Error();
 
-// oxlint-disable-next-line unicorn/new-for-builtins
-export const mapWithoutNew = Map();
-
 // oxlint-disable-next-line unicorn/no-document-cookie
 document.cookie = "key=value";
 
 // oxlint-disable-next-line unicorn/no-instanceof-array
-export const arrayInstance = record instanceof Array;
+export const arrayInstanceCheck = record instanceof Array;
 
 if (condition) {
   // oxlint-disable-next-line unicorn/no-lonely-if
