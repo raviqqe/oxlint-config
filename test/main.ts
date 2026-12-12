@@ -334,6 +334,9 @@ export class PublicMembers {
 // oxlint-disable-next-line typescript/no-empty-object-type
 export type EmptyObject = {};
 
+// oxlint-disable-next-line typescript/no-empty-object-type
+export interface EmptyInterface {}
+
 export interface SingleExtension extends Error {}
 
 // oxlint-disable-next-line typescript/no-explicit-any
