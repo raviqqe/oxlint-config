@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 declare const optional: number | undefined;
 
@@ -12,8 +12,26 @@ describe(Number.name, () => {
     expect(value).toBe(0);
   });
 
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  // oxlint-disable-next-line vitest/no-duplicate-hooks
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
   // oxlint-disable-next-line vitest/no-focused-tests
   it.only("is focused", () => {
+    expect(value).toBe(0);
+  });
+
+  it("has an identical title", () => {
+    expect(value).toBe(0);
+  });
+
+  // oxlint-disable-next-line vitest/no-identical-title
+  it("has an identical title", () => {
     expect(value).toBe(0);
   });
 

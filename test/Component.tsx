@@ -4,6 +4,11 @@ import { useForm } from "react-hook-form";
 
 let renderCount = 0;
 
+export const AmbiguousLinkText = () => (
+  // oxlint-disable-next-line jsx-a11y/anchor-ambiguous-text
+  <a href="https://example.com">click here</a>
+);
+
 export const ImageWithoutAlternativeText = () => (
   // oxlint-disable-next-line jsx-a11y/alt-text
   <img src="" />
@@ -47,7 +52,48 @@ export const LonghandFragment = () => (
   // oxlint-disable-next-line react/jsx-fragments
   <Fragment>
     <div />
+    <div />
   </Fragment>
+);
+
+export const CommentText = () => (
+  // oxlint-disable-next-line react/jsx-no-comment-textnodes
+  <div>// comment</div>
+);
+
+export const ScriptUrl = () => (
+  // oxlint-disable-next-line jsx-a11y/anchor-is-valid, no-script-url, react/jsx-no-script-url
+  <a href="javascript:void(0)">Example</a>
+);
+
+export const BlankTarget = () => (
+  // oxlint-disable-next-line react/jsx-no-target-blank
+  <a href="https://example.com" target="_blank">
+    Example
+  </a>
+);
+
+export const UselessFragment = () => (
+  // oxlint-disable-next-line react/jsx-no-useless-fragment
+  <>
+    <div />
+  </>
+);
+
+export const ExpressionFragment = ({ value }: { value: number }) => <>{value}</>;
+
+export const IndexKey = ({ items }: { items: number[] }) => (
+  <div>
+    {items.map((item, index) => (
+      // oxlint-disable-next-line react/no-array-index-key
+      <div key={index}>{item}</div>
+    ))}
+  </div>
+);
+
+export const DangerousHtml = () => (
+  // oxlint-disable-next-line react/no-danger
+  <div dangerouslySetInnerHTML={{ __html: "" }} />
 );
 
 export const useMutatedMemoization = (value: number) => {
@@ -64,6 +110,15 @@ export const ReferenceInRender = () => {
   const reference = useRef(0);
 
   return <div>{reference.current}</div>;
+};
+
+export const ConditionalHook = ({ condition }: { condition: boolean }) => {
+  if (condition) {
+    // oxlint-disable-next-line react/rules-of-hooks
+    useState(0);
+  }
+
+  return null;
 };
 
 export const ElementWithoutChildren = () => (
