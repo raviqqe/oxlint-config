@@ -27,7 +27,7 @@ const config = {
   ],
   plugins: ["import", "jsx-a11y", "oxc", "react", "typescript", "unicorn", "vitest"],
   rules: {
-    "array-callback-return": ["error", { allowVoid: true, checkForEach: true }],
+    "array-callback-return": ["error", { checkForEach: true }],
     curly: "error",
     "default-case-last": "error",
     "default-param-last": "error",
@@ -80,10 +80,7 @@ const config = {
         varsIgnorePattern: "^_",
       },
     ],
-    "no-use-before-define": [
-      "error",
-      { allowNamedExports: true, classes: false, enums: false, functions: false, variables: false },
-    ],
+    "no-use-before-define": ["error", { classes: false, functions: false, variables: false }],
     "no-useless-computed-key": "error",
     "no-useless-constructor": "error",
     "no-var": "error",
