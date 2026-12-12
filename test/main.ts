@@ -11,7 +11,7 @@ import { join } from "path";
 import { cycle } from "./import-cycle.js";
 import missingDefault from "./named-exports.js";
 import * as namedExports from "./named-exports.js";
-import "./named-exports.js?raw";
+import namedExportsSource from "./named-exports.js?raw";
 
 declare const array: number[];
 declare const condition: boolean;
@@ -49,7 +49,7 @@ for (const key in record) {
   ok(key);
 }
 
-export { missingDefault };
+export { missingDefault, namedExportsSource };
 
 // oxlint-disable-next-line import/namespace
 export const missingNamespaceMember = namedExports.missing;
@@ -383,8 +383,7 @@ export enum NonLiteralEnum {
 }
 
 export enum BitwiseEnum {
-  Read = 1,
-  Write = 1 << 1,
+  Member = 1 << 1,
 }
 
 // oxlint-disable-next-line typescript/prefer-ts-expect-error
