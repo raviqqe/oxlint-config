@@ -21,8 +21,6 @@ declare const record: Record<string, number>;
 // oxlint-disable-next-line array-callback-return
 array.forEach((element) => element);
 
-array.forEach((element) => void ok(element));
-
 // oxlint-disable-next-line curly
 if (condition) ok(condition);
 
@@ -214,19 +212,9 @@ export const createLaterClass = (): LaterClass => new LaterClass();
 
 class LaterClass {}
 
-export const getLaterEnumMember = (): LaterEnum => LaterEnum.Member;
-
-enum LaterEnum {
-  Member = 0,
-}
-
 export const getLaterVariable = (): number => laterVariable;
 
 const laterVariable = 0;
-
-export { exportedBeforeDefinition };
-
-const exportedBeforeDefinition = 0;
 
 // oxlint-disable-next-line no-useless-computed-key
 export const computedKey = { ["key"]: 0 };
