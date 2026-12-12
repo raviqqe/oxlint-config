@@ -61,11 +61,6 @@ export const CommentText = () => (
   <div>// comment</div>
 );
 
-export const ScriptUrl = () => (
-  // oxlint-disable-next-line jsx-a11y/anchor-is-valid, no-script-url, react/jsx-no-script-url
-  <a href="javascript:void(0)">Example</a>
-);
-
 export const BlankTarget = () => (
   // oxlint-disable-next-line react/jsx-no-target-blank
   <a href="https://example.com" target="_blank">

@@ -102,15 +102,6 @@ switch (array.length) {
     ok(optional);
 }
 
-if (condition) {
-  // oxlint-disable-next-line no-inner-declarations
-  function innerFunction(): void {
-    ok(condition);
-  }
-
-  innerFunction();
-}
-
 // oxlint-disable-next-line no-label-var
 export const labelWithParameterName = (rows: number[][]): void => {
   rows: for (const row of rows) {
@@ -182,7 +173,11 @@ export const scriptUrl = "javascript:void(0)";
 export const selfComparison = array.length === array.length;
 
 // oxlint-disable-next-line no-sequences
-export const sequenceInArrowBody = (): number => (ok(condition), 0);
+export const parenthesizedSequence = (ok(condition), 0);
+
+for (let left = 0, right = array.length - 1; left < right; left++, right--) {
+  ok(array[left] === array[right]);
+}
 
 // oxlint-disable-next-line no-template-curly-in-string
 export const placeholderInString = "${condition}";
